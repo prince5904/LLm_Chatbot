@@ -1,0 +1,7 @@
+langchain-core
+langchain-openai
+langchain_community
+langchain
+python-dotenv
+streamlit
+langchain-groq
