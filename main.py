@@ -1,7 +1,7 @@
 import streamlit as st
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_community.llms import Ollama
+from langchain_ollama import OllamaLLM
 import os
 from dotenv import load_dotenv
 
@@ -17,7 +17,7 @@ prompt = ChatPromptTemplate.from_messages([
 ])
 
 def generate_response(question, llm_name, temperature, max_tokens):
-    llm = Ollama(model=llm_name)
+    llm = OllamaLLM(model=llm_name)
     output_parser = StrOutputParser()
     chain = prompt | llm | output_parser
     answer = chain.invoke({'question': question})
